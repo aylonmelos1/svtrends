@@ -1,0 +1,42 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF6A00"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="#FFF7F1"/>
+    </linearGradient>
+    <filter id="shadow" x="140" y="66" width="920" height="498" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="24"/>
+      <feGaussianBlur stdDeviation="28"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.603922 0 0 0 0 0.254902 0 0 0 0 0.0235294 0 0 0 0.18 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_2"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_2" result="shape"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1048" cy="96" r="112" fill="#FFFFFF" fill-opacity="0.08"/>
+  <circle cx="1114" cy="540" r="160" fill="#FFFFFF" fill-opacity="0.06"/>
+  <circle cx="92" cy="560" r="148" fill="#FFFFFF" fill-opacity="0.05"/>
+  <g filter="url(#shadow)">
+    <rect x="196" y="122" width="808" height="386" rx="34" fill="url(#card)"/>
+  </g>
+  <rect x="234" y="162" width="152" height="44" rx="22" fill="#FFF2E8"/>
+  <text x="310" y="191" text-anchor="middle" fill="#EA580C" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="1.8">SVTRENDS</text>
+  <text x="234" y="270" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="68" font-weight="800">Radar do dia</text>
+  <text x="234" y="326" fill="#FFF6F0" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="500">Pesquisas em alta hoje na Shopee com produtos</text>
+  <text x="234" y="369" fill="#FFF6F0" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="500">prontos para afiliados divulgarem.</text>
+  <rect x="234" y="408" width="430" height="66" rx="33" fill="#FFFFFF" fill-opacity="0.18"/>
+  <text x="270" y="451" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">Buscas em alta</text>
+  <text x="892" y="206" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end">Filtros</text>
+  <rect x="830" y="164" width="108" height="54" rx="18" fill="#FFFFFF" fill-opacity="0.2"/>
+  <rect x="722" y="274" width="216" height="70" rx="20" fill="#FFFFFF"/>
+  <circle cx="764" cy="309" r="15" stroke="#9CA3AF" stroke-width="4"/>
+  <path d="M775 320L791 336" stroke="#9CA3AF" stroke-width="4" stroke-linecap="round"/>
+  <text x="812" y="320" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="500">Buscar keyword ou produto</text>
+</svg>

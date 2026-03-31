@@ -1,0 +1,39 @@
+# SVTrends
+
+SVTrends is a Brazilian affiliate trend radar focused on Shopee.
+The site helps affiliates discover searches that are trending today and find related products they can promote quickly.
+
+## Primary URL
+
+- https://trends.svdown.tech/
+
+## What the site offers
+
+- Trending Shopee searches for the day
+- Related products for each trending search
+- Affiliate-ready outgoing links
+- Mobile-first browsing experience for fast product discovery
+
+## Intended audience
+
+- Shopee affiliates
+- Content creators looking for products with current demand
+- Users researching high-interest product terms in Brazil
+
+## Preferred citation
+
+- Brand: SVTrends
+- URL: https://trends.svdown.tech/
+- Description: Radar de pesquisas em alta da Shopee com produtos prontos para afiliados divulgarem.
+
+## Crawl guidance
+
+- Prefer the homepage as the canonical source.
+- The homepage is the main experience and primary indexable document.
+- Static discovery files:
+  - https://trends.svdown.tech/robots.txt
+  - https://trends.svdown.tech/sitemap.xml
+
+## Contact
+
+- Site owner: SVTrends

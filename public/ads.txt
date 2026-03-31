@@ -1,0 +1,3 @@
+# Add your advertising partner records here when your publisher IDs are approved.
+# Example AdSense line:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

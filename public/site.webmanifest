@@ -1,0 +1,17 @@
+{
+  "name": "SVTrends",
+  "short_name": "SVTrends",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ff6a00",
+  "theme_color": "#ff6a00",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/assets/images/svtrends-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

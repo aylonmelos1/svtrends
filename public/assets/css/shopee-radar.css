@@ -55,6 +55,15 @@ body.shopee-radar-page {
     letter-spacing: -0.04em;
 }
 
+.sr-description {
+    margin: 0.1rem 0 0;
+    max-width: 26ch;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.82rem;
+    line-height: 1.35;
+    font-weight: 500;
+}
+
 .sr-filter-button {
     min-height: 40px;
     padding: 0.55rem 0.9rem;

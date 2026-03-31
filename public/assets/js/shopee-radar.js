@@ -107,9 +107,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return params;
     };
 
-    const buildSearchParams = () => {
+    const buildSearchParams = (keyword) => {
         const params = new URLSearchParams();
-        params.append('keyword', state.activeQuery);
+        params.append('keyword', keyword);
         params.append('page', String(state.page));
         params.append('pageSize', String(state.filters.pageSize));
 
@@ -118,6 +118,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (state.filters.sort) params.append('sort', state.filters.sort);
 
         return params;
+    };
+
+    const getRemoteKeyword = () => {
+        if (state.activeQuery.length > 0) return state.activeQuery;
+        if (state.selectedKeyword) return state.selectedKeyword;
+        return '';
     };
 
     const filteredKeywords = () => state.keywords.filter((item) => {
@@ -278,10 +284,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
-            const endpoint =
-                state.activeQuery.length > 0
-                    ? `${API_URL}/search/products?${buildSearchParams().toString()}`
-                    : `${API_URL}/gallery?${buildParams().toString()}`;
+            const remoteKeyword = getRemoteKeyword();
+            const endpoint = remoteKeyword
+                ? `${API_URL}/search/products?${buildSearchParams(remoteKeyword).toString()}`
+                : `${API_URL}/gallery?${buildParams().toString()}`;
 
             const response = await fetch(endpoint);
 
@@ -290,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const payload = await response.json();
-            if (!state.activeQuery) {
+            if (!remoteKeyword) {
                 state.keywords = payload.keywords || [];
             }
 

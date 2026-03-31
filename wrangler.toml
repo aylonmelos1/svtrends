@@ -1,0 +1,11 @@
+name = "svtrends-front"
+main = "src/front-worker.ts"
+compatibility_date = "2024-03-29"
+
+# Serve os assets estáticos da pasta public utilizando o core do Cloudflare Workers
+assets = { directory = "public", binding = "ASSETS" }
+
+# Roteamento customizado se necessário (neste caso, mantemos via código no worker)
+# Placeholder local para a API caso não tenhamos um .env/.dev.vars rodando.
+[vars]
+API_URL = "https://api-trends.svdown.tech"

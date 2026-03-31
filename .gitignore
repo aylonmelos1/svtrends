@@ -1,0 +1,8 @@
+.env
+docs/
+dist/
+prisma/*.db
+prisma/*.db-journal
+node_modules/
+.wrangler/
+.env.production

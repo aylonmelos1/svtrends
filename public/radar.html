@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVTrends | Radar Shopee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/radar.css">
+</head>
+<body class="dark-theme radar-page">
+    <div id="loader" class="loader-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="glow-bg glow-1"></div>
+    <div class="glow-bg glow-2"></div>
+
+    <header class="gallery-header radar-header">
+        <div class="header-container radar-topbar">
+            <div class="header-text radar-headline">
+                <span class="radar-kicker">SVTrends</span>
+                <h1>Radar Shopee</h1>
+                <p>Palavras em alta. Produtos prontos para divulgar.</p>
+            </div>
+
+            <div class="radar-tools">
+                <div class="search-bar glass-panel-light radar-search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="search-input" placeholder="Filtrar keyword..." autocomplete="off">
+                </div>
+                <button id="btn-toggle-metrics" class="btn-text radar-filter-toggle">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                    Filtros
+                </button>
+            </div>
+        </div>
+
+        <div class="radar-meta-strip">
+            <span class="meta-chip">Atualizado com base nas keywords do momento</span>
+            <span class="meta-chip"><strong id="stat-trends">0</strong> palavras</span>
+            <span class="meta-chip"><strong id="stat-products">0</strong> produtos</span>
+        </div>
+
+        <div id="advanced-metrics" class="filters-container glass-panel-light collapsed">
+            <div class="filter-group">
+                <label for="filter-min-commission">Comissão mínima</label>
+                <input type="number" id="filter-min-commission" placeholder="Ex: 10" min="0">
+            </div>
+            <div class="filter-group">
+                <label for="filter-min-rating">Avaliação mínima</label>
+                <select id="filter-min-rating">
+                    <option value="">Qualquer nota</option>
+                    <option value="4.5">Acima de 4.5 ⭐</option>
+                    <option value="4.0">Acima de 4.0 ⭐</option>
+                    <option value="3.0">Acima de 3.0 ⭐</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-sort">Ordenar por</label>
+                <select id="filter-sort">
+                    <option value="relevance">Relevância</option>
+                    <option value="commission_desc">Maior comissão</option>
+                    <option value="rating_desc">Melhor avaliação</option>
+                    <option value="sales_desc">Mais vendidos</option>
+                    <option value="price_asc">Menor preço</option>
+                    <option value="price_desc">Maior preço</option>
+                </select>
+            </div>
+            <div class="filter-actions">
+                <button id="btn-apply-filters" class="btn btn-primary">Aplicar</button>
+                <button id="btn-reset-filters" class="btn btn-secondary">Limpar</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container radar-main">
+        <div id="error-state" class="empty-state hidden">
+            <h3 id="error-title">Erro ao ler o radar</h3>
+            <p id="error-desc">Tente novamente em instantes.</p>
+        </div>
+
+        <div id="empty-results" class="empty-state hidden">
+            <h3>Nada por aqui</h3>
+            <p>Tente limpar os filtros ou trocar a busca.</p>
+        </div>
+
+        <section class="radar-shell">
+            <aside class="keyword-panel glass-panel-light">
+                <div class="panel-head">
+                    <span class="panel-label">Leitura</span>
+                    <h2>Palavras do momento</h2>
+                </div>
+                <div id="keyword-list" class="keyword-list">
+                    <div class="keyword-placeholder">Carregando radar...</div>
+                </div>
+            </aside>
+
+            <section class="focus-panel">
+                <div id="focus-header" class="focus-header glass-panel-light"></div>
+                <div id="focus-products" class="focus-body"></div>
+            </section>
+        </section>
+
+        <div id="load-more-wrapper" class="load-more-wrapper hidden">
+            <button id="btn-load-more" class="btn btn-secondary">Buscar mais</button>
+        </div>
+    </main>
+
+    <div class="toast" id="toast-message"></div>
+
+    <script src="/assets/js/radar.js"></script>
+</body>
+</html>

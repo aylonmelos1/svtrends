@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVTrends | Produtos em alta da Shopee para afiliados</title>
+    <meta name="description" content="Veja pesquisas do dia na Shopee, encontre produtos em alta e abra links prontos para afiliados divulgarem mais rápido.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="http://localhost:4000/shopee-radar">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SVTrends | Produtos em alta da Shopee para afiliados">
+    <meta property="og:description" content="Pesquisas do dia, produtos em alta e links prontos para afiliados da Shopee.">
+    <meta property="og:url" content="http://localhost:4000/shopee-radar">
+    <meta property="og:site_name" content="SVTrends">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SVTrends | Produtos em alta da Shopee para afiliados">
+    <meta name="twitter:description" content="Pesquisas do dia, produtos em alta e links prontos para afiliados da Shopee.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/shopee-radar.css">
+</head>
+<body class="shopee-radar-page">
+    <div id="loader" class="loader-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <header class="sr-header">
+        <div class="sr-header-top">
+            <div class="sr-brand">
+                <span class="sr-badge">SVTrends</span>
+                <h1>Radar do dia</h1>
+            </div>
+            <button id="btn-toggle-filters" class="sr-filter-button" type="button">Filtros</button>
+        </div>
+
+        <div class="sr-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input id="search-input" type="text" placeholder="Buscar keyword ou produto">
+        </div>
+
+        <div class="sr-summary">
+            <button id="btn-open-keywords" class="sr-summary-button" type="button">
+                <strong id="stat-trends">0</strong> pesquisas
+            </button>
+        </div>
+    </header>
+
+    <section class="sr-ad-slot sr-ad-slot-top" aria-label="Espaço para anúncio">
+        Espaço para anúncio
+    </section>
+
+    <section id="filters-panel" class="sr-filters hidden">
+        <div class="sr-filter-section">
+            <label for="filter-min-commission">Comissão mínima</label>
+            <input type="number" id="filter-min-commission" placeholder="Ex: 10" min="0">
+        </div>
+
+        <div class="sr-filter-section">
+            <label for="filter-min-rating">Avaliação mínima</label>
+            <select id="filter-min-rating">
+                <option value="">Qualquer nota</option>
+                <option value="4.5">Acima de 4.5 ⭐</option>
+                <option value="4.0">Acima de 4.0 ⭐</option>
+                <option value="3.0">Acima de 3.0 ⭐</option>
+            </select>
+        </div>
+
+        <div class="sr-filter-section">
+            <label for="filter-sort">Ordenar por</label>
+            <select id="filter-sort">
+                <option value="relevance">Relevância</option>
+                <option value="commission_desc">Maior comissão</option>
+                <option value="rating_desc">Melhor avaliação</option>
+                <option value="sales_desc">Mais vendidos</option>
+                <option value="price_asc">Menor preço</option>
+                <option value="price_desc">Maior preço</option>
+            </select>
+        </div>
+
+        <div class="sr-filter-actions">
+            <button id="btn-apply-filters" class="btn btn-primary" type="button">Aplicar</button>
+            <button id="btn-reset-filters" class="btn btn-secondary" type="button">Limpar tudo</button>
+        </div>
+    </section>
+
+    <section class="sr-keywords-strip">
+        <div class="sr-filter-head">
+            <h2>Pesquisas do dia</h2>
+            <button id="btn-clear-keyword" class="sr-clear-button hidden" type="button">Limpar</button>
+        </div>
+        <div id="keyword-chips" class="sr-chips">
+            <span class="sr-chip-placeholder">Carregando pesquisas...</span>
+        </div>
+    </section>
+
+    <main class="sr-main">
+        <div id="error-state" class="empty-state hidden">
+            <h3 id="error-title">Erro ao carregar</h3>
+            <p id="error-desc">Tente novamente em instantes.</p>
+        </div>
+
+        <div id="empty-results" class="empty-state hidden">
+            <h3>Nenhum produto encontrado</h3>
+            <p>Ajuste a busca ou os filtros.</p>
+        </div>
+
+        <section id="product-feed" class="sr-feed"></section>
+
+        <section class="sr-ad-slot sr-ad-slot-inline" aria-label="Espaço para anúncio">
+            Espaço para anúncio
+        </section>
+
+        <div id="load-more-wrapper" class="sr-load-more hidden">
+            <button id="btn-load-more" class="btn btn-secondary" type="button">Buscar mais</button>
+        </div>
+    </main>
+
+    <div id="keywords-sheet" class="sr-sheet hidden" aria-hidden="true">
+        <div class="sr-sheet-backdrop"></div>
+        <div class="sr-sheet-panel">
+            <div class="sr-sheet-head">
+                <h2>Todas as pesquisas do dia</h2>
+                <button id="btn-close-keywords" class="sr-sheet-close" type="button">Fechar</button>
+            </div>
+            <div id="keywords-sheet-list" class="sr-sheet-list"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast-message"></div>
+
+    <script src="/assets/js/shopee-radar.js"></script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "SVTrends",
+            "url": "http://localhost:4000/shopee-radar",
+            "description": "Radar de pesquisas do dia e produtos em alta da Shopee para afiliados."
+        }
+    </script>
+</body>
+</html>

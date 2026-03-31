@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model GalleryRefreshRun {
+  id            String            @id @default(cuid())
+  status        String
+  source        String
+  totalKeywords Int               @default(0)
+  totalProducts Int               @default(0)
+  errorMessage  String?
+  startedAt     DateTime          @default(now())
+  finishedAt    DateTime?
+  products      ProductSnapshot[]
+  keywords      TrendingKeywordSnapshot[]
+
+  @@index([startedAt])
+}
+
+model TrendingKeywordSnapshot {
+  id           String            @id @default(cuid())
+  keyword      String
+  rank         Int
+  source       String
+  capturedDate DateTime
+  captureSlot  String
+  observedAt   DateTime          @default(now())
+  refreshRunId String?
+  refreshRun   GalleryRefreshRun? @relation(fields: [refreshRunId], references: [id], onDelete: SetNull)
+
+  @@unique([capturedDate, captureSlot, keyword])
+  @@index([capturedDate, captureSlot, rank])
+  @@index([keyword])
+}
+
+model ProductSnapshot {
+  id               String            @id
+  keyword          String
+  canonicalUrl     String?           @unique
+  title            String
+  imageUrl         String
+  productUrl       String
+  affiliateUrl     String
+  convertedAffiliateUrl String?
+  convertedAffiliateLongUrl String?
+  convertedAt      DateTime?
+  shopName         String?
+  shopId           String?
+  price            Float?
+  originalPrice    Float?
+  discountPercent  Float?
+  ratingStar       Float?
+  sales            Int?
+  commissionRate   Float?
+  commissionValue  Float?
+  currency         String?
+  isValid          Boolean           @default(true)
+  fetchedAt        DateTime
+  lastSeenAt       DateTime          @updatedAt
+  refreshRunId     String?
+  refreshRun       GalleryRefreshRun? @relation(fields: [refreshRunId], references: [id], onDelete: SetNull)
+  clicks           ClickEvent[]
+
+  @@index([keyword])
+  @@index([ratingStar])
+  @@index([commissionRate])
+  @@index([commissionValue])
+}
+
+model ClickEvent {
+  id          String          @id
+  productId   String
+  keyword     String?
+  referer     String?
+  userAgent   String?
+  ipHash      String?
+  sessionId   String?
+  targetUrl   String
+  createdAt   DateTime        @default(now())
+  product     ProductSnapshot @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([createdAt])
+}

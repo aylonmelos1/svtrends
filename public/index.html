@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVTrends | Galeria Shopee Premium</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="dark-theme">
+    <div id="loader" class="loader-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Main Content Background Elements -->
+    <div class="glow-bg glow-1"></div>
+    <div class="glow-bg glow-2"></div>
+
+    <!-- Gallery Header -->
+    <header class="gallery-header">
+        <div class="header-container">
+            <div class="header-text">
+                <h1>Produtos Premium</h1>
+                <p>Explore as top ofertas validadas para você se afiliar e lucrar.</p>
+            </div>
+            
+            <div class="header-actions">
+                <div class="search-bar glass-panel-light">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="search-input" placeholder="Buscar por palavra-chave..." autocomplete="off">
+                </div>
+            </div>
+        </div>
+
+        <!-- Trending Keywords (Chips Container) -->
+        <div class="trending-keywords-wrapper">
+            <h4 class="trending-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> 
+                Palavras em Alta
+            </h4>
+            <div id="trending-chips" class="scrollable-chips">
+                <!-- Javascript will populate these -->
+                <span class="chip-placeholder">Carregando tendências...</span>
+            </div>
+        </div>
+        
+        <!-- Toggle Advanced Filters Button -->
+        <div class="filters-toggle-wrapper">
+            <button id="btn-toggle-filters" class="btn-text">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                Filtros Avançados
+            </button>
+        </div>
+
+        <!-- Interactive Advanced Filters (Hidden by Default on Mobile via JS/CSS) -->
+        <div id="advanced-filters" class="filters-container glass-panel-light collapsed">
+            <div class="filter-group">
+                <label for="filter-date">Data da Pesquisa</label>
+                <input type="date" id="filter-date" aria-label="Filtro de datas">
+            </div>
+            <div class="filter-group">
+                <label for="filter-min-commission">Comissão Mínima (R$)</label>
+                <input type="number" id="filter-min-commission" placeholder="Ex: 10" min="0">
+            </div>
+            <div class="filter-group">
+                <label for="filter-max-commission">Comissão Máxima (R$)</label>
+                <input type="number" id="filter-max-commission" placeholder="Ex: 50" min="0">
+            </div>
+            <div class="filter-group">
+                <label for="filter-min-rating">Avaliação (Estrelas)</label>
+                <select id="filter-min-rating">
+                    <option value="">Qualquer nota</option>
+                    <option value="4.5">Acima de 4.5 ⭐</option>
+                    <option value="4.0">Acima de 4.0 ⭐</option>
+                    <option value="3.0">Acima de 3.0 ⭐</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-sort">Ordenar Por</label>
+                <select id="filter-sort">
+                    <option value="relevance">Relevância</option>
+                    <option value="commission_desc">Maior Comissão</option>
+                    <option value="rating_desc">Melhor Avaliação</option>
+                    <option value="sales_desc">Mais Vendidos</option>
+                    <option value="price_asc">Menor Preço</option>
+                    <option value="price_desc">Maior Preço</option>
+                </select>
+            </div>
+            <div class="filter-actions">
+                <button id="btn-apply-filters" class="btn btn-primary">Aplicar Filtros</button>
+                <button id="btn-reset-filters" class="btn btn-secondary">Limpar</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Error State (Hidden by default) -->
+        <div id="error-state" class="empty-state hidden">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="empty-icon" style="margin: 0 auto"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <h3 id="error-title">Ops, não conseguimos buscar as ofertas.</h3>
+            <p id="error-desc">Tente recarregar a página ou avise o suporte Técnico.</p>
+        </div>
+
+        <!-- Empty Results State (Hidden by default) -->
+        <div id="empty-results" class="empty-state hidden">
+            <h3 style="margin: 0 auto">Nenhum produto encontrado.</h3>
+            <p>Tente aplicar filtros diferentes ou buscar por outros termos.</p>
+        </div>
+
+        <!-- The Dynamic Grid -->
+        <section class="gallery-grid" id="product-gallery">
+            <!-- Os cards dos produtos serão renderizados aqui pelo Javascript -->
+        </section>
+
+        <!-- Sentinel for Infinite Scroll -->
+        <div id="scroll-sentinel" class="scroll-sentinel hidden">
+            <div class="spinner-small"></div>
+            <span id="sentinel-text">Carregando mais produtos...</span>
+        </div>
+    </main>
+
+    <!-- Global Feedback Toast -->
+    <div class="toast" id="toast-message"></div>
+
+    <!-- Script Entrypoint -->
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>

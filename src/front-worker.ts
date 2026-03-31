@@ -17,7 +17,10 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    if (request.method === "GET" && (url.pathname === "/" || url.pathname === "")) {
+    if (
+      request.method === "GET" &&
+      (url.pathname === "/" || url.pathname === "" || url.pathname === "/index.html")
+    ) {
       return env.ASSETS.fetch(new Request(new URL("/shopee-radar.html", url).toString(), request));
     }
 
